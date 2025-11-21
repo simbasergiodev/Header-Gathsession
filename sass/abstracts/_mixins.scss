@@ -1,0 +1,46 @@
+@mixin breakpoint($bp) {
+  @if $bp == tablet {
+    @media (min-width: $bp-tablet) {
+      @content;
+    }
+  }
+
+  @if $bp == tablethorizontal {
+    @media (min-width: $bp-tablet-horizontal) {
+      @content;
+    }
+  }
+
+  @if $bp == desktop {
+    @media (min-width: $bp-desktop) {
+      @content;
+    }
+  }
+
+  @if $bp == desktopxl {
+    @media (min-width: $bp-desktop-xl) {
+      @content;
+    }
+  }
+}
+
+@mixin reset-list() {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@mixin button($bg-color: $pink, $color: white) {
+  background-color: $bg-color;
+  color: $color;
+  display: inline-block;
+  text-decoration: none;
+  padding: 16px 70px;
+  font-size: 18px;
+  border-radius: 16px 16px 16px 0px;
+  font-weight: 400;
+  &:hover {
+    background-color: white;
+    color: $pink;
+  }
+}

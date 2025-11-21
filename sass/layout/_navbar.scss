@@ -1,0 +1,36 @@
+.nav-principal {
+    ul {
+        @include reset-list();
+        display: flex;
+        gap: 50px;
+    }
+
+    a {
+        text-decoration: none;
+        color: white;
+        opacity: 0.6;
+        font-size: 18px;
+        font-weight: 200;
+        position: relative;
+
+        &::after {
+            content: '';
+            display: block;
+            position: absolute;
+            width: 0;
+            bottom: -10px;
+            height: 4px;
+            background-color: $pink;
+            border-radius: 10px;
+            transition: width 0.1s ease;
+        }
+
+        &:hover {
+            opacity: 1;
+        }
+
+        &:hover::after {
+            width: 30px;
+        }
+    }
+}
